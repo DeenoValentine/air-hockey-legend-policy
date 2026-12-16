@@ -3,10 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Air Hockey Legend — Privacy Policy</title>
+  <title>Air Hockey Legend - Privacy Policy</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap');
-
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
@@ -18,8 +16,8 @@
       --accent: #8a4a2c;
       --accent-light: #f4e9e1;
       --accent-ink: #5a2e19;
-      --mono: 'DM Mono', monospace;
-      --sans: 'DM Sans', sans-serif;
+      --mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
 
     body {
@@ -62,6 +60,10 @@
       font-size: 13px;
       color: var(--muted);
       font-family: var(--mono);
+    }
+
+    .nowrap {
+      white-space: nowrap;
     }
 
     .notice {
@@ -110,7 +112,7 @@
     }
 
     ul li::before {
-      content: '—';
+      content: '-';
       position: absolute;
       left: 0;
       color: var(--accent);
@@ -155,6 +157,11 @@
       font-family: var(--mono);
     }
 
+    @media (max-width: 600px) {
+      .meta { display: flex; flex-direction: column; gap: 0.1rem; }
+      .meta-sep { display: none; }
+    }
+
     @media (max-width: 480px) {
       h1 { font-size: 1.5rem; }
       body { padding: 2rem 1rem 4rem; }
@@ -167,55 +174,100 @@
     <header>
       <p class="app-label">Epoch Valentine / Air Hockey Legend</p>
       <h1>Privacy Policy</h1>
-      <p class="meta">Effective date: October 16, 2026</p>
+      <p class="meta"><span class="nowrap">Effective date: December 16, 2026</span><span class="meta-sep" aria-hidden="true"> &nbsp;&middot;&nbsp; </span><span class="nowrap">Last updated: December 16, 2026</span></p>
     </header>
 
     <div class="notice">
-      Air Hockey Legend collects no personal data. It has no ads, no accounts and no analytics, and it has no internet access.
+      Air Hockey Legend collects no personal data on our servers. It has no ads or user accounts. An optional one-time purchase is handled by Google Play Billing.
     </div>
 
     <section>
       <h2>Overview</h2>
-      <p>This policy explains how Air Hockey Legend ("the game") handles information on Android devices. The game is published on Google Play by Epoch Valentine ("we", "us").</p>
+      <p>This policy explains how Air Hockey Legend ("the game") handles information on Android devices. The game is published by the developer listed under "About the developer" on Google Play ("we", "us"), presented under the Epoch Valentine label.</p>
     </section>
 
     <section>
       <h2>What the game keeps on your device</h2>
-      <p>The game keeps one save file in its private storage on your device. It holds your settings (sound on or off, the screen filter), the tournament you are playing, the paddles you have unlocked and equipped, and the milestones you have reached.</p>
+      <p>The game stores your save data (including a local backup file) in private storage on your device. It holds your screen filter setting, active tournament, Full Basement unlock status, earned Basement Gear sets, and progress milestones.</p>
       <ul>
-        <li>The save file stays on your device. The game never uploads it.</li>
-        <li>It is not included in Android's cloud backup.</li>
-        <li>Uninstalling the game deletes it.</li>
+        <li>The game never uploads your save data to us.</li>
+        <li>Android cloud backup is disabled. Android's built-in device-to-device transfer may still copy local app files when you move to a new phone.</li>
+        <li>Uninstalling the game or clearing app storage deletes your local save. Your Full Basement unlock stays tied to your Google Play account and can be restored with Restore Purchase.</li>
       </ul>
     </section>
 
     <section>
-      <h2>What the game does not collect</h2>
-      <p>The game requests no Android permissions and has no internet access. It does not collect, send or share:</p>
+      <h2>Optional In-App Purchase (Google Play Billing)</h2>
+      <p>The app uses Google's official Play Billing Library, which requires the Android billing, internet, and network state permissions (<code>com.android.vending.BILLING</code>, <code>INTERNET</code>, and <code>ACCESS_NETWORK_STATE</code>). It handles the single one-time Full Basement unlock and purchase restoration across devices.</p>
       <ul>
-        <li>Personal information, such as your name, email address or phone number</li>
-        <li>Location</li>
-        <li>Device identifiers, including the advertising ID</li>
-        <li>Contacts, photos, files or anything else stored on your device</li>
-        <li>Usage analytics</li>
-        <li>Crash reports or diagnostics sent to us</li>
+        <li>All payment details, billing addresses, and receipts are handled by Google Play under Google's <a href="https://policies.google.com/privacy">privacy policy</a>. We never see or store your payment details.</li>
+        <li>On launch, Google Play Billing connects to check the localized price and unlock status, and re-checks unlock status when you resume. If Google Play refunds or cancels an order, the game locks the refunded features. Play Billing may send billing diagnostics and device or network metadata to Google under Google's privacy policy.</li>
       </ul>
-      <p>The game contains no advertising, analytics or other third-party software that collects data.</p>
+    </section>
+
+    <section>
+      <h2>Regional Age Checks (Google Play Age Signals)</h2>
+      <p>The game checks Google Play Age Signals at launch and periodically when you return, to see if regional age laws apply.</p>
+      <ul>
+        <li>Outside mandatory regions, the check stops immediately and does not request your age range.</li>
+        <li>Google Play provides mandatory age signals in regions with age-sharing laws, including Texas today and California and Brazil starting January 2027. There, the game checks Google Play's answer in memory and discards the raw age details right away. For that session, it keeps only the purchase-gate state, basic check status, and any block notice in memory.</li>
+        <li>We never save, log, or upload age-signal values.</li>
+        <li>Google Play's documentation states that the Play Age Signals client library collects no data on usage. Google Play handles age verification under Google's <a href="https://policies.google.com/privacy">privacy policy</a> and the <a href="https://play.google.com/about/play-terms/">Google Play Terms of Service</a>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>What we do not collect</h2>
+      <p>We run no servers for the game. Inside the game itself, we do not collect or share:</p>
+      <ul>
+        <li>Personal information, such as your name, email address, or phone number</li>
+        <li>Location</li>
+        <li>Advertising identifiers</li>
+        <li>Contacts, photos, camera, microphone, or personal files stored on your device</li>
+      </ul>
+      <p>The game includes no ads, ad trackers, or behavioral analytics.</p>
     </section>
 
     <section>
       <h2>Google Play</h2>
-      <p>Google distributes the game through Google Play and collects information under its own <a href="https://policies.google.com/privacy">privacy policy</a>, for example to install and update apps. Google gives developers anonymous, aggregated statistics, such as install counts and crash rates. We do not receive information that identifies you.</p>
+      <p>Google distributes the game through Google Play under Google's <a href="https://policies.google.com/privacy">privacy policy</a>. Google collects service diagnostics and crash data to install, update, and process Play Billing. Google gives developers aggregated statistics such as install counts and crash rates. For in-app purchases, Google Play Console also provides order and transaction reports. These may include the order ID, timestamp, item purchased, price and tax details, device model, and buyer region or postal details where Google provides them.</p>
+    </section>
+
+    <section>
+      <h2>Security, retention, and deletion</h2>
+      <ul>
+        <li>The game talks to the Google Play Store app through Google's official Play Billing and Play Age Signals libraries. Any internet traffic sent by Google Play or Play Billing uses encrypted HTTPS connections.</li>
+        <li>Save data stays in private app storage on your device until you clear app data or uninstall the game. Regional age-signal details are evaluated only in memory and cleared immediately.</li>
+        <li>Google Play retains purchase order records under Google's retention policies for accounting and refund support. If you email <a href="mailto:DeenoValentine@proton.me">DeenoValentine@proton.me</a> for support or refund help, we keep your message only while handling your request. Email the same address anytime to have it deleted.</li>
+      </ul>
     </section>
 
     <section>
       <h2>Children</h2>
-      <p>The game is not directed at children under 13. It collects no personal data from anyone, of any age.</p>
+      <p>The game is not directed at children under 13. We collect no personal data on our own servers from anyone of any age. Google Play Billing handles purchase checks and billing diagnostics under Google's privacy policy as described above.</p>
+    </section>
+
+    <section id="eea-uk">
+      <h2>Users in the EEA, the United Kingdom, and Switzerland</h2>
+      <p>The data controller is the developer listed under "About the developer" on Google Play. Contact us at <a href="mailto:DeenoValentine@proton.me">DeenoValentine@proton.me</a>.</p>
+      <ul>
+        <li>Performance of contract: unlocking, restoring, and checking the optional Full Basement purchase.</li>
+        <li>Legitimate interest: Google Play Billing sends technical diagnostics so purchases work reliably. The game also checks Google Play at launch and when you return for regional age-law rules.</li>
+        <li>Legal obligation: applying age verification or parental approval rules where applicable law requires them.</li>
+      </ul>
+      <p>Google processes Play service data under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and its <a href="https://policies.google.com/privacy/frameworks">EU-U.S., Swiss-U.S., and UK Extension Data Privacy Framework certification</a>. We are based in the United States, where Google Play order records and support emails reach us. We are not certified under the Data Privacy Framework, and no European adequacy decision covers us directly. Direct support emails and order troubleshooting rely on GDPR Article 49(1)(b) to fulfill your purchase or support request.</p>
+      <p>You can ask us for access, correction, erasure, restriction, or data portability, or object to legitimate-interest processing. Because we run no servers and do not link Play Billing diagnostics to you, we cannot always match a request to a device. Clear app storage or uninstall the game to remove local save data, or email us to delete support emails. You can also complain to your local data protection authority, the UK Information Commissioner's Office, or the Swiss Federal Data Protection and Information Commissioner.</p>
     </section>
 
     <section>
       <h2>Changes to this policy</h2>
-      <p>If an update changes what the game collects, for example by adding optional purchases through Google Play, we will update this policy before that update is released and change the date at the top of this page.</p>
+      <p>If a future update changes how the game handles data, we will update this policy before release. We will also update the effective date above.</p>
+    </section>
+
+    <section>
+      <h2>Terms and Third-Party Licenses</h2>
+      <p>Your use of the game is governed by our <a href="https://deenovalentine.github.io/air-hockey-legend-policy/terms.html">Terms of Service</a>.</p>
+      <p>Licenses and attributions for third-party open-source software, fonts, and models are listed in <a href="https://deenovalentine.github.io/air-hockey-legend-policy/third-party-notices.txt">Third-Party Notices</a>. You can also read them offline from the title screen's Licenses button.</p>
     </section>
 
     <section>
@@ -227,7 +279,7 @@
     </section>
 
     <footer>
-      Air Hockey Legend &nbsp;·&nbsp; Epoch Valentine
+      Air Hockey Legend &nbsp;&middot;&nbsp; Epoch Valentine
     </footer>
 
   </div>
